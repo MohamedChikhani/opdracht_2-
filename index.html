@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opdracht 2 - JavaScript</title>
+</head>
+<body>
+  <h1>Opdracht 2 - JavaScript</h1>
+
+  <h2>Vraag 1: Wat is het verschil tussen een script-tag boven in de head-tag en onderaan de HTML-pagina?</h2>
+  <p>
+    Wanneer een gewone script-tag in de head-tag staat, kan de browser het verwerken van de HTML pauzeren
+    om het JavaScript-bestand te downloaden en uit te voeren. Hierdoor kan de pagina langzamer laden.
+  </p>
+  <p>
+    Wanneer de script-tag onderaan de body staat, is de HTML erboven meestal al verwerkt voordat het
+    JavaScript wordt uitgevoerd. Daardoor kan het script de HTML-elementen op de pagina direct gebruiken.
+  </p>
+  <p><strong>Voorbeeld in de head:</strong></p>
+  <pre><code>&lt;head&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+  <p><strong>Voorbeeld onderaan de body:</strong></p>
+  <pre><code>&lt;body&gt;
+  &lt;h1&gt;Mijn pagina&lt;/h1&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+
+  <h2>Vraag 2: Wat doet het attribuut defer in de script-tag?</h2>
+  <p>
+    Het attribuut defer zorgt ervoor dat de browser het JavaScript-bestand kan downloaden terwijl
+    de HTML verder wordt ingelezen. Het script wordt pas uitgevoerd nadat de volledige HTML is verwerkt.
+    Hierdoor hoeft het downloaden van het script het verwerken van de HTML niet te blokkeren.
+  </p>
+  <p>Voorbeeld:</p>
+  <pre><code>&lt;head&gt;
+  &lt;script src="script.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+  <p>
+    Scripts met defer worden uitgevoerd in de volgorde waarin ze in het HTML-document staan.
+    Defer werkt voor externe scripts met een src-attribuut.
+  </p>
+
+  <h2>Vraag 3: Wat is het verschil tussen HTML en JavaScript?</h2>
+  <p>
+    HTML staat voor HyperText Markup Language. HTML wordt gebruikt om de structuur en inhoud van een
+    webpagina te maken, zoals koppen, paragrafen, afbeeldingen en links.
+  </p>
+  <p>
+    JavaScript is een programmeertaal waarmee je een webpagina interactief maakt. JavaScript kan
+    bijvoorbeeld reageren op klikken, teksten aanpassen en formulieren controleren.
+  </p>
+  <p><strong>Kort gezegd:</strong> HTML bepaalt wat er op de pagina staat. JavaScript bepaalt wat er gebeurt.</p>
+  <p>Voorbeeld:</p>
+  <pre><code>&lt;button id="mijnKnop"&gt;Klik hier&lt;/button&gt;
+
+&lt;script&gt;
+  document.getElementById("mijnKnop").addEventListener("click", function() {
+    alert("Je hebt op de knop geklikt!");
+  });
+&lt;/script&gt;</code></pre>
+
+  <h2>Bonusvraag: Wat is het verschil tussen innerHTML en innerText?</h2>
+  <p>
+    innerHTML wordt gebruikt om de HTML-inhoud van een element op te halen of te veranderen.
+    HTML-tags die je met innerHTML toevoegt, worden door de browser als HTML verwerkt.
+  </p>
+  <p>
+    innerText wordt gebruikt om de zichtbare tekst van een element op te halen of te veranderen.
+    HTML-tags die je met innerText toevoegt, worden als gewone tekst weergegeven.
+  </p>
+  <p>Voorbeeld:</p>
+  <pre><code>element.innerHTML = "&lt;strong&gt;Hallo!&lt;/strong&gt;";
+// De tekst Hallo! wordt vetgedrukt weergegeven.
+
+element.innerText = "&lt;strong&gt;Hallo!&lt;/strong&gt;";
+// De HTML-tags worden letterlijk als tekst weergegeven.</code></pre>
+  <p>
+    Let op: gebruik innerHTML alleen met vertrouwde of veilig gemaakte inhoud. Voor gewone tekst is
+    innerText of textContent meestal een veiligere keuze.
+  </p>
+
+  <h2>Bronnen</h2>
+  <ul>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script">MDN - Script-element</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML">MDN - innerHTML</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/innerText">MDN - innerText</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction">MDN - JavaScript introductie</a></li>
+  </ul>
+</body>
+</html>
